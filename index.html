@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Todo App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="app-panel">
+            <header class="hero">
+                <div>
+                    <p class="eyebrow">Task system</p>
+                    <h1>Plan the day without losing the small stuff.</h1>
+                    <p class="hero-copy">Capture tasks fast, filter what matters, and keep due dates and priority visible.</p>
+                </div>
+                <div class="hero-stats" aria-label="Task summary">
+                    <article>
+                        <span id="total-count">0</span>
+                        <p>Total tasks</p>
+                    </article>
+                    <article>
+                        <span id="active-count">0</span>
+                        <p>Still open</p>
+                    </article>
+                    <article>
+                        <span id="completed-count">0</span>
+                        <p>Completed</p>
+                    </article>
+                </div>
+            </header>
+
+            <section class="composer-card" aria-labelledby="composer-title">
+                <div class="section-heading">
+                    <h2 id="composer-title">Add task</h2>
+                    <p>Capture title, due date, and urgency in one pass.</p>
+                </div>
+                <form id="todo-form" class="composer-form">
+                    <label class="sr-only" for="todo-input">Task title</label>
+                    <input type="text" id="todo-input" placeholder="Finish sprint review notes" required aria-describedby="todo-hint">
+
+                    <label class="sr-only" for="todo-date">Due date</label>
+                    <input type="date" id="todo-date">
+
+                    <label class="sr-only" for="todo-priority">Priority</label>
+                    <select id="todo-priority">
+                        <option value="medium">Medium priority</option>
+                        <option value="high">High priority</option>
+                        <option value="low">Low priority</option>
+                    </select>
+
+                    <button type="submit">Add Task</button>
+                </form>
+                <p id="todo-hint" class="sr-only">Enter a task title. Due date and priority are optional but recommended.</p>
+            </section>
+
+            <section class="board-card" aria-labelledby="board-title">
+                <div class="board-header">
+                    <div class="section-heading">
+                        <h2 id="board-title">Task board</h2>
+                        <p id="results-summary">0 tasks shown</p>
+                    </div>
+                    <div class="board-actions">
+                        <label class="sr-only" for="search-input">Search tasks</label>
+                        <input type="search" id="search-input" class="search-input" placeholder="Search tasks">
+                        <button type="button" id="clear-completed-btn" class="secondary-btn">Clear completed</button>
+                    </div>
+                </div>
+
+                <div class="filters" role="tablist" aria-label="Task filters">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+                    <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+                </div>
+
+                <p id="empty-state" class="empty-state" aria-live="polite">No tasks match this view. Add one or change the filters.</p>
+                <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+            </section>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
