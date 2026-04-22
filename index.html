@@ -9,29 +9,28 @@
 <body>
     <main class="app-shell">
         <section class="app-panel">
-            <header class="hero">
-                <div>
-                    <p class="eyebrow">Task system</p>
-                    <h1>Plan the day without losing the small stuff.</h1>
-                    <p class="hero-copy">Capture tasks fast, filter what matters, and keep due dates and priority visible.</p>
+            <header class="app-header reveal" data-reveal>
+                <div class="header-copy">
+                    <h1>Tasks</h1>
+                    <p class="header-subtitle">Capture work quickly and keep the list in view.</p>
                 </div>
-                <div class="hero-stats" aria-label="Task summary">
-                    <article>
+                <div class="header-stats" aria-label="Task summary">
+                    <article class="stat-card">
                         <span id="total-count">0</span>
                         <p>Total tasks</p>
                     </article>
-                    <article>
+                    <article class="stat-card">
                         <span id="active-count">0</span>
                         <p>Still open</p>
                     </article>
-                    <article>
+                    <article class="stat-card">
                         <span id="completed-count">0</span>
                         <p>Completed</p>
                     </article>
                 </div>
             </header>
 
-            <section class="composer-card" aria-labelledby="composer-title">
+            <section class="composer-card reveal" data-reveal aria-labelledby="composer-title">
                 <div class="section-heading">
                     <h2 id="composer-title">Add task</h2>
                     <p>Capture title, due date, and urgency in one pass.</p>
@@ -55,7 +54,7 @@
                 <p id="todo-hint" class="sr-only">Enter a task title. Due date and priority are optional but recommended.</p>
             </section>
 
-            <section class="board-card" aria-labelledby="board-title">
+            <section class="board-card reveal" data-reveal aria-labelledby="board-title">
                 <div class="board-header">
                     <div class="section-heading">
                         <h2 id="board-title">Task board</h2>
@@ -68,15 +67,20 @@
                     </div>
                 </div>
 
-                <div class="filters" role="tablist" aria-label="Task filters">
-                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-                    <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
-                    <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+                <div class="filters">
+                    <div class="segmented-control" role="toolbar" aria-label="Task filters">
+                        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" tabindex="0">All</button>
+                        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false" tabindex="-1">Active</button>
+                        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false" tabindex="-1">Completed</button>
+                    </div>
                 </div>
 
                 <p id="empty-state" class="empty-state" aria-live="polite">No tasks match this view. Add one or change the filters.</p>
-                <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+                <p id="status-message" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+                <ul id="todo-list" class="todo-list"></ul>
             </section>
+
+            <p class="storage-note reveal" data-reveal>Stored locally in this browser only.</p>
         </section>
     </main>
     <script src="script.js"></script>
