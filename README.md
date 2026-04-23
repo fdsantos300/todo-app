@@ -4,6 +4,7 @@ A modern, accessible task management application built with vanilla HTML, CSS, a
 
 ## 🚀 Project Status
 **Status:** Alpha / Setup Phase
+**Remote Repository:** [fdsantos300/todo-app](https://github.com/fdsantos300/todo-app)
 **Last Updated:** April 22, 2026
 
 ## 🌟 Key Features
@@ -16,13 +17,6 @@ A modern, accessible task management application built with vanilla HTML, CSS, a
 *   **HTML5 / CSS3** (Custom Properties, Backdrop Filters)
 *   **JavaScript (ES6+)**
 *   **Git** for version control.
-
-## 📁 Repository Structure
-*   `index.html`: Main application entry point.
-*   `style.css`: Modern styling system.
-*   `script.js`: Core logic and task management.
-*   `AGENTS.md`: Specialized agent profile directory.
-*   `session-script-manager.md`: Protocol for session continuity and handoffs.
 
 ---
 *Designed for elegance, built for efficiency.*
